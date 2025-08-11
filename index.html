@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Birthday Gallery</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    body {
+      background-color: #000;
+      color: white;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      overflow-x: hidden;
+      margin: 0;
+      padding: 0;
+
+    }
+
+    .section {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      transition: all 1s ease;
+    }
+
+    .welcome-card {
+      background-color: #1a1a1a;
+      border-radius: 20px;
+      padding: 40px;
+      text-align: center;
+      box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+      width: 90%;
+      max-width: 1000px;
+      min-height: 300px;
+    }
+
+    .welcome-card h2 {
+      font-size: 20px;
+    }
+.welcome-card h1{
+  font-size: 100px;
+}
+.welcome-card h4
+{
+  font-size: 10px;
+}
+    .gallery-button {
+      margin: 10px;
+      border: 2px solid #0ff;
+      background: transparent;
+      color: #0ff;
+      padding: 10px 25px;
+      border-radius: 25px;
+      transition: 0.5s;
+    }
+
+    .gallery-button:hover {
+      background-color: #0ff;
+      color: black;
+      box-shadow: 0 0 10px #0ff;
+    }
+
+    .gallery-container {
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      max-width: 1500px;
+      opacity: 0;
+      display: none;
+      transition: opacity 1s ease;
+    }
+
+    .gallery-item {
+      width: 300px;
+      height: 300px;
+      margin: 20px;
+      border-radius: 10%;
+      overflow: hidden;
+      box-shadow: 0 0 10px #0ff;
+      animation: rotate 8s linear infinite;
+    }
+
+    .gallery-item img,
+    .gallery-item video {
+      width: 100%;
+      height: 100%;
+      
+      object-fit: cover;
+    }
+
+    @keyframes rotate {
+      0% { transform: rotateY(0deg); }
+      100% { transform: rotateY(360deg); }
+    }
+
+    .next-btn {
+      margin-top: 30px;
+      border: 2px solid #0ff;
+      background: transparent;
+      color: #0ff;
+      padding: 10px 20px;
+      border-radius: 25px;
+      transition: 0.5s;
+    }
+
+    .next-btn:hover {
+      background-color: #0ff;
+      color: black;
+      box-shadow: 0 0 10px #0ff;
+    }
+
+    .book-container {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      perspective: 1500px;
+      transition: all 0.8s ease;
+    }
+
+    .book-card {
+      width: 90%;
+      max-width: 600px;
+      transform-style: preserve-3d;
+      transition: transform 1s;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .book-card .front,
+    .book-card .back {
+      position: absolute;
+      width: 100%;
+      backface-visibility: hidden;
+      background-color: #1a1a1a;
+      border-radius: 20px;
+      padding: 30px;
+      text-align: center;
+      box-shadow: 0 0 20px rgba(0, 255, 255, 0.2);
+    }
+
+    .book-card .back {
+      transform: rotateY(180deg);
+    }
+
+    .book-card.flipped {
+      transform: rotateY(180deg);
+    }
+
+    /* 🎈⭐❤️ Floating Emoji Styling */
+    .floating-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .float-symbol {
+      position: absolute;
+      font-size: 24px;
+      animation: floatUp linear infinite;
+      opacity: 0.7;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(100vh) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-10vh) scale(1.5);
+        opacity: 0;
+      }
+    }
+    .card {
+  width: 300px;
+  height: 200px;
+  perspective: 1000px;
+}
+
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.8s;
+  transform-style: preserve-3d;
+}
+
+.card:hover .card-inner {
+  transform: rotateY(180deg);
+}
+
+.card-front,
+.card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+}
+
+.card-back {
+  transform: rotateY(180deg);
+  background: #fff;
+}
+
+  </style>
+</head>
+<body>
+  
+  <!-- 🎈⭐💖 Floating Background Layer -->
+  <div class="floating-bg" id="floatingContainer"></div>
+  
+  <!-- Welcome Section -->
+  <div class="section" id="welcome-section">
+    <div class="welcome-card">
+      <h2> ⭐ Happy Birthday⭐ </h2>
+      <h1>🎂</h1>
+      <h4>Har subah 🌅 le aaye naye sapne 🌈,<br>
+        Har raat 🌙 poori kare sab apne 💭. <br>
+        Muskuraye tu har lamha 😄 iss tarah,<br>
+        Jaise khushbu 💐 bikher rahi ho hawaon me 🌬️...<br>
+        Janmadin Mubarak ho tumhe 🎂💖,<br>
+        Khushiyo se bhari rahe zindagi apki hamesha ✨🎁!<br>
+
+
+    </h4>
+      <button class="gallery-button" onclick="changeTheme()">Change Color</button>
+      <button class="gallery-button" onclick="openGallery()">Open the Gallery</button>
+    </div>
+  </div>
+
+  <!-- Gallery Section -->
+  <div class="section" id="gallery-section">
+    
+    <div class="gallery-container" id="gallery">
+      <div class="gallery-item"><img src="my/3 (2).jpg" alt="1" /></div>
+      <div class="gallery-item"><img src="my/3 (3).jpg" alt="2" /></div>
+      <div class="gallery-item"><img src="my/3 (25).jpg" alt="3" /></div>
+      <div class="gallery-item"><video src="my/10 (1).mp4" autoplay loop muted></video></div>
+      <div class="gallery-item"><img src="my/3 (27).jpg" alt="4" /></div>
+      <div class="gallery-item"><video src="my/10 (2).mp4" autoplay loop></video></div>
+      <div class="gallery-item"><img src="my/3 (29).jpg" alt="5" /></div>
+      <div class="gallery-item"><img src="my/3 (28).jpg" alt="6" /></div>
+      <div class="gallery-item"><img src="my/3 (30).jpg" alt="7" /></div>
+      <div class="gallery-item"><img src="my/3 (8).jpg" alt="8" /></div>
+      <div class="gallery-item"><img src="my/3 (26).jpg" alt="8" /></div>
+      <div class="gallery-item"><img src="my/3 (19).jpg" alt="8" /></div>
+      <div class="gallery-item"><img src="my/3 (18).jpg" alt="8" /></div>
+      <div class="gallery-item"><img src="my/3 (3).jpg" alt="8" /></div>
+      <div class="gallery-item"><img src="my/10 (1).jpg" alt="8" /></div>
+      <div class="gallery-item"><img src="my/10 (5).jpg" alt="8" /></div>
+      <div class="gallery-item"><img src="my/10 (2).jpg" alt="8" /></div>
+      <div class="gallery-item"><img src="my/10 (3).jpg" alt="8" /></div>
+      <div class="gallery-item"><img src="my/10 (4).jpg" alt="8" /></div>
+      <div class="gallery-item"><img src="my/10 (6).jpg" alt="8" /></div>
+      <div class="gallery-item"><img src="my/10 (7).jpg" alt="8" /></div>
+      <div class="gallery-item"><img src="my/10 (8).jpg" alt="8" /></div>
+      <div class="gallery-item"><img src="my/10 (9).jpg" alt="8" /></div>
+      <div class="gallery-item"><img src="my/10 (10).jpg" alt="8" /></div>
+      <div class="gallery-item"><img src="my/9 (2).jpeg" alt="8" /></div>
+      <div class="gallery-item"><img src="my/9 (22).jpeg" alt="8" /></div>
+      <div class="gallery-item"><img src="my/9 (5).jpeg" alt="8" /></div>
+      <div class="gallery-item"><img src="my/9 (6).jpeg" alt="8" /></div>
+      <div class="gallery-item"><img src="my/9 (8).jpeg" alt="8" /></div>
+      <div class="gallery-item"><img src="my/9 (10).jpeg" alt="8" /></div>
+      <div class="gallery-item"><img src="my/9 (15).jpeg" alt="8" /></div>
+      <div class="gallery-item"><img src="my/9 (14).jpeg" alt="8" /></div>
+      <div class="gallery-item"><img src="my/9 (17).jpeg" alt="8" /></div>
+      <div class="gallery-item"><img src="my/9 (18).jpeg" alt="8" /></div>
+      <div class="gallery-item"><img src="my/9 (19).jpeg" alt="8" /></div>
+      <div class="gallery-item"><img src="my/9 (21).jpeg" alt="8" /></div>
+      
+      
+    </div>
+    <button class="next-btn" id="nextBtn" onclick="showCard()">Next</button>
+  </div>
+
+  <!-- Book Card Section -->
+  <div class="section book-container" id="bookContainer">
+    <div class="book-card" id="bookCard" onclick="toggleBook()">
+      <div class="front">
+        <h2>Janmadin Mubarak 🎉</h2>
+        <p>
+          Chand sa roshan ho aapka jahan,<br>
+          Khushiyo se bhara ho har ek pal ka samaan,<br>
+          Dua hai meri yahi har janamdin par,<br>
+          Khush rahe aap har dafa, har baar... 💖
+        </p>
+      </div>
+      
+      <div class="back">
+        <h2>Special Wishes 🎂</h2>
+        <p>
+          🖤 "Shaynu – Ammu : Jo Ek Dusre Ki Aadat Ban Gaye"
+
+Ammu एक मासूम, सीधी-सादी लड़की थी। हमेशा अपने काम में लगी रहती, क्लास में फ्रंट सीट पर बैठकर नोट्स बनाती और हर किसी से बहुत ही politely बात करती। दूसरी तरफ Shaynu था — पूरे क्लास का चार्म, हंसमुख, और थोड़ा शरारती।
+
+शुरुआत में दोनों के बीच बस "Hi" और "Hello" था। लेकिन एक दिन लाइब्रेरी में Shaynu ने Ammu की गिरती हुई किताब पकड़ ली और मुस्कुराकर कहा,
+"Tum itna heavy syllabus लेकर चलती हो, sambhal lo warna main sambhal lunga…"
+
+Ammu थोड़ी शर्मा गई, लेकिन उस दिन से उनके बीच बातें बढ़ने लगीं।
+कॉफ़ी ब्रेक, असाइनमेंट डिस्कशन, छोटे-छोटे मैसेज… सब धीरे-धीरे उनकी रोज़मर्रा का हिस्सा बन गया।
+
+Shaynu को Ammu का मासूम हंसना पसंद था, और Ammu को Shaynu का care करना।
+Shaynu हर बार Ammu की छोटी-छोटी चीज़ें नोटिस करता — जैसे अगर वो थकी है तो पानी ला देना, अगर परेशान है तो हंसा देना।
+
+एक दिन कैंपस के गार्डन में Shaynu ने मज़ाक-मज़ाक में कहा,
+"Ammu, pata hai tum meri coffee जैसी हो — ekdum addictive."
+Ammu हंस दी, लेकिन उसके दिल में भी कहीं Shaynu के लिए जगह बन गई थी।
+
+धीरे-धीरे, वो दोनों एक-दूसरे के लिए "ज़रूरत" से बढ़कर "आदत" बन गए।
+किसी और को शायद ये बस दोस्ती लगती, लेकिन उनके दिल जानते थे — ये दोस्ती से कहीं ज्यादा है।
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const floatContainer = document.getElementById('floatingContainer');
+    const floatSymbols = ['🎈', '💖', '⭐','🎊','✨','❤️','🧡','💛','🩶','🤍','💙','💝','💗','❤','💕','💫','🔻'];
+
+    function createFloatingSymbol() {
+      const symbol = document.createElement('div');
+      symbol.classList.add('float-symbol');
+      symbol.textContent = floatSymbols[Math.floor(Math.random() * floatSymbols.length)];
+      symbol.style.left = Math.random() * 100 + 'vw';
+      symbol.style.animationDuration = (5 + Math.random() * 5) + 's';
+      symbol.style.fontSize = (20 + Math.random() * 20) + 'px';
+      floatContainer.appendChild(symbol);
+
+      setTimeout(() => {
+        floatContainer.removeChild(symbol);
+      }, 10000);
+    }
+
+    setInterval(createFloatingSymbol, 300);
+
+    function changeTheme() {
+      document.body.style.backgroundImage =
+        document.body.style.backgroundImage === 'black' ? '#111' : 'black';
+    }
+
+    function openGallery() {
+      const gallery = document.getElementById('gallery');
+      gallery.style.display = 'flex';
+      setTimeout(() => {
+        gallery.style.opacity = '1';
+      }, 100);
+      document.getElementById('nextBtn').style.display = 'block';
+      document.getElementById('gallery-section').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function showCard() {
+      const card = document.getElementById('bookContainer');
+      card.style.display = 'flex';
+      card.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function toggleBook() {
+      document.getElementById('bookCard').classList.toggle('flipped');
+    }
+  </script>
+</body>
+</html>
